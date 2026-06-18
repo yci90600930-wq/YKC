@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정부지원사업 전문 컨설팅 | [회사명]</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #1a3a5c;
+    --accent: #0077cc;
+    --accent2: #00a8e8;
+    --light: #f4f7fb;
+    --text: #1e2d3d;
+    --muted: #5a6a7a;
+    --border: #dce3ea;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--white);
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    display: block;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--accent); }
+  .header-cta {
+    background: var(--accent);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .header-cta:hover { background: var(--primary); }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #0f2540 50%, #1a3a5c 100%);
+    color: white;
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,120,204,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,168,232,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,168,232,0.2);
+    border: 1px solid rgba(0,168,232,0.4);
+    color: var(--accent2);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--accent2); }
+  .hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+  .hero-stat-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent2);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 80px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    background: rgba(0,119,204,0.1);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 48px;
+  }
+
+  /* ===== PROGRAMS ===== */
+  #programs { background: var(--light); }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .program-card {
+    background: white;
+    border-radius: 16px;
+    padding: 36px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .program-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  }
+  .program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+  }
+  .program-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .program-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .program-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .program-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .program-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--light);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .program-info-row {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .program-info-label {
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 70px;
+  }
+  .program-info-value { color: var(--muted); }
+  .program-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .program-link:hover { gap: 10px; }
+
+  /* ===== PROCESS ===== */
+  .process-steps {
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    right: 32px;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    z-index: 0;
+  }
+  .process-step {
+    flex: 1;
+    text-align: center;
+    padding: 0 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 auto 20px;
+    border: 4px solid white;
+    box-shadow: 0 4px 16px rgba(0,119,204,0.3);
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ===== CONTACT / FORM ===== */
+  #contact { background: var(--primary); color: white; }
+  #contact .section-title { color: white; }
+  #contact .section-desc { color: rgba(255,255,255,0.65); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--accent2);
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .contact-item-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-item-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .contact-item-label { font-weight: 700; color: white; margin-bottom: 2px; display: block; font-size: 13px; }
+  .form-box {
+    background: white;
+    border-radius: 16px;
+    padding: 36px;
+  }
+  .form-box h3 { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--light);
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+    background: white;
+  }
+  .form-group textarea { height: 100px; resize: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .form-submit:hover { background: var(--primary); }
+  .form-notice { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: center; }
+
+  /* ===== WHY US ===== */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .why-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .why-card:hover { border-color: var(--accent); box-shadow: 0 8px 32px rgba(0,119,204,0.1); }
+  .why-icon { font-size: 36px; margin-bottom: 16px; }
+  .why-title { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+  .why-desc { font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0d1f33;
+    color: rgba(255,255,255,0.5);
+    padding: 40px 24px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo { font-size: 18px; font-weight: 700; color: white; }
+  .footer-info { font-size: 12px; line-height: 1.8; }
+  .footer-links { display: flex; gap: 20px; font-size: 12px; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  .footer-links a:hover { color: white; }
+
+  /* ===== SCROLL SMOOTH ===== */
+  html { scroll-behavior: smooth; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 36px; }
+    .programs-grid, .contact-grid, .why-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    .process-steps { flex-direction: column; align-items: center; }
+    .process-steps::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">G</div>
+      <div class="logo-text">
+        [회사명]
+        <span class="logo-sub">정부지원사업 전문 컨설팅</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#programs">지원사업</a></li>
+        <li><a href="#process">신청절차</a></li>
+        <li><a href="#why">왜 저희인가</a></li>
+        <li><a href="#contact">상담신청</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="header-cta">무료 상담 신청</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">정부지원사업 전문 컨설팅 기관</div>
+    <h1>기업 성장을 위한<br><span>정부지원사업</span> 전문 안내</h1>
+    <p>HRD4U부터 스마트공장까지 — 귀사에 맞는 지원사업을 찾아 드립니다.<br>신청부터 사후 관리까지 전 과정을 함께합니다.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">무료 상담 신청하기</a>
+      <a href="#programs" class="btn-outline">지원사업 알아보기</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">000+</span>
+        <div class="hero-stat-label">누적 지원 기업</div>
+      </div>
+      <div>
+        <span class="hero-stat-num">00억+</span>
+        <div class="hero-stat-label">총 지원금 수령액</div>
+      </div>
+      <div>
+        <span class="hero-stat-num">00%</span>
+        <div class="hero-stat-label">선정 성공률</div>
+      </div>
+      <div>
+        <span class="hero-stat-num">00년</span>
+        <div class="hero-stat-label">업력</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section id="programs">
+  <div class="section-inner">
+    <div class="section-tag">Support Programs</div>
+    <div class="section-title">주요 지원사업</div>
+    <div class="section-desc">현재 신청 가능한 정부지원사업을 안내해 드립니다.</div>
+
+    <div class="programs-grid">
+
+      <!-- HRD4U -->
+      <div class="program-card">
+        <div class="program-icon">🎓</div>
+        <div class="program-tag">고용노동부</div>
+        <div class="program-title">HRD4U</div>
+        <div class="program-desc">
+          중소기업 재직자의 직무 역량 향상을 위한 훈련비 지원 사업입니다. 사업주 훈련과 재직자 자비 부담 없이 교육 수료가 가능합니다.
+        </div>
+        <div class="program-info">
+          <div class="program-info-row">
+            <span class="program-info-label">지원대상</span>
+            <span class="program-info-value">중소·중견기업 재직자</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">지원내용</span>
+            <span class="program-info-value">훈련비 전액 지원 (최대 00% 환급)</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">신청기간</span>
+            <span class="program-info-value">상시 접수</span>
+          </div>
+        </div>
+        <a href="#contact" class="program-link">상담 신청하기 →</a>
+      </div>
+
+      <!-- 스마트공장 -->
+      <div class="program-card">
+        <div class="program-icon">🏭</div>
+        <div class="program-tag">중소벤처기업부</div>
+        <div class="program-title">스마트공장 보급·확산 사업</div>
+        <div class="program-desc">
+          제조업 중소기업의 스마트화를 지원하는 대표 사업입니다. ICT 기반의 공정 혁신, 제조 데이터 수집·분석 시스템 구축 비용을 국가가 지원합니다.
+        </div>
+        <div class="program-info">
+          <div class="program-info-row">
+            <span class="program-info-label">지원대상</span>
+            <span class="program-info-value">제조업 중소기업</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">지원내용</span>
+            <span class="program-info-value">구축 비용 최대 50% (최대 0억 원)</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">신청기간</span>
+            <span class="program-info-value">연 1~2회 공모</span>
+          </div>
+        </div>
+        <a href="#contact" class="program-link">상담 신청하기 →</a>
+      </div>
+
+      <!-- 경기도형 스마트공장 -->
+      <div class="program-card">
+        <div class="program-icon">🏙️</div>
+        <div class="program-tag">경기도 / 경기도경제과학진흥원</div>
+        <div class="program-title">경기도형 스마트공장</div>
+        <div class="program-desc">
+          경기도 소재 중소제조기업을 대상으로 스마트 제조 환경 구축을 지원하는 지자체형 사업입니다. 국비 사업과 병행 지원이 가능하여 지원 한도가 높습니다.
+        </div>
+        <div class="program-info">
+          <div class="program-info-row">
+            <span class="program-info-label">지원대상</span>
+            <span class="program-info-value">경기도 소재 중소 제조기업</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">지원내용</span>
+            <span class="program-info-value">구축 비용 최대 0% (최대 0천만 원)</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">신청기간</span>
+            <span class="program-info-value">매년 상반기 공모</span>
+          </div>
+        </div>
+        <a href="#contact" class="program-link">상담 신청하기 →</a>
+      </div>
+
+      <!-- 스마트제조 지원사업 -->
+      <div class="program-card">
+        <div class="program-icon">⚙️</div>
+        <div class="program-tag">산업통상자원부 / 기타</div>
+        <div class="program-title">스마트제조 지원사업</div>
+        <div class="program-desc">
+          제조 공정 디지털화 및 스마트화를 위한 설비·소프트웨어 도입 비용을 지원합니다. 업종 및 기업 규모에 따라 다양한 세부 트랙이 존재합니다.
+        </div>
+        <div class="program-info">
+          <div class="program-info-row">
+            <span class="program-info-label">지원대상</span>
+            <span class="program-info-value">제조업 중소·중견기업</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">지원내용</span>
+            <span class="program-info-value">설비·SW 도입비 최대 0% 지원</span>
+          </div>
+          <div class="program-info-row">
+            <span class="program-info-label">신청기간</span>
+            <span class="program-info-value">사업별 공고 참조</span>
+          </div>
+        </div>
+        <a href="#contact" class="program-link">상담 신청하기 →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-tag">Process</div>
+    <div class="section-title">신청 절차</div>
+    <div class="section-desc">간단한 4단계로 정부지원사업을 신청하실 수 있습니다.</div>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-title">무료 상담 신청</div>
+        <div class="step-desc">양식 작성 또는 전화 문의로 상담을 신청합니다.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-title">기업 진단 · 사업 매칭</div>
+        <div class="step-desc">기업 현황 분석 후 최적의 지원사업을 안내합니다.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-title">서류 준비 · 신청 지원</div>
+        <div class="step-desc">신청 서류 작성부터 제출까지 전담 매니저가 지원합니다.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-title">선정 · 사후 관리</div>
+        <div class="step-desc">선정 후 정산, 보고, 사후 관리까지 함께합니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why" style="background: var(--light);">
+  <div class="section-inner">
+    <div class="section-tag">Why Us</div>
+    <div class="section-title">왜 저희를 선택하는가</div>
+    <div class="section-desc">수백 곳의 기업을 지원한 경험이 있습니다.</div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <div class="why-title">높은 선정 성공률</div>
+        <div class="why-desc">철저한 사전 진단과 맞춤형 전략으로 최고의 선정률을 유지하고 있습니다.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">👨‍💼</div>
+        <div class="why-title">전담 매니저 배정</div>
+        <div class="why-desc">전담 컨설턴트가 배정되어 상담부터 정산까지 모든 과정을 책임집니다.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <div class="why-title">빠른 처리 속도</div>
+        <div class="why-desc">풍부한 사업 경험을 바탕으로 신속하고 정확하게 업무를 처리합니다.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔍</div>
+        <div class="why-title">다양한 사업 네트워크</div>
+        <div class="why-desc">국비·지방비 등 다양한 정부지원사업 정보를 신속하게 제공합니다.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📋</div>
+        <div class="why-title">사후 관리 지원</div>
+        <div class="why-desc">선정 이후 정산 보고, 모니터링 등 사후 관리도 끝까지 지원합니다.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <div class="why-title">성과 기반 수수료</div>
+        <div class="why-desc">지원금 수령 성공 시에만 수수료가 발생하는 투명한 구조입니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag" style="background:rgba(0,168,232,0.15); color: var(--accent2);">Contact</div>
+    <div class="section-title">무료 상담 신청</div>
+    <div class="section-desc">양식을 작성해 주시면 1영업일 이내에 연락드립니다.</div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>연락처 정보</h3>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">전화</span>
+            000-0000-0000
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">이메일</span>
+            contact@회사도메인.com
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🏢</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">주소</span>
+            [사무소 주소]
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <span class="contact-item-label">운영시간</span>
+            평일 09:00 – 18:00<br>(점심 12:00 – 13:00)
+          </div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <h3>상담 신청서</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>성함 *</label>
+            <input type="text" placeholder="홍길동">
+          </div>
+          <div class="form-group">
+            <label>연락처 *</label>
+            <input type="tel" placeholder="010-0000-0000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>회사명 *</label>
+            <input type="text" placeholder="(주)예시기업">
+          </div>
+          <div class="form-group">
+            <label>업종</label>
+            <input type="text" placeholder="제조업, IT 등">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>관심 지원사업 *</label>
+          <select>
+            <option value="">선택해 주세요</option>
+            <option>HRD4U</option>
+            <option>스마트공장 보급·확산 사업</option>
+            <option>경기도형 스마트공장</option>
+            <option>스마트제조 지원사업</option>
+            <option>전체 안내 요청</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>문의 내용</label>
+          <textarea placeholder="궁금하신 내용을 자유롭게 작성해 주세요."></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('상담 신청이 접수되었습니다. 감사합니다!')">상담 신청하기</button>
+        <p class="form-notice">개인정보는 상담 목적으로만 사용되며, 제3자에게 제공되지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">[회사명]</div>
+      <div class="footer-info" style="margin-top:8px;">
+        사업자등록번호: 000-00-00000 | 대표: [대표자명]<br>
+        주소: [주소] | 전화: 000-0000-0000
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">개인정보처리방침</a>
+      <a href="#">이용약관</a>
+      <a href="#contact">상담문의</a>
+    </div>
+  </div>
+  <div style="max-width:1200px; margin: 20px auto 0; padding: 20px 24px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size:12px;">
+    © 2025 [회사명]. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
